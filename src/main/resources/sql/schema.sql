@@ -268,22 +268,18 @@ CREATE TABLE IF NOT EXISTS order_items (
 
 CREATE TABLE IF NOT EXISTS students (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    parent_id INT NOT NULL,
-    first_name VARCHAR(100) NOT NULL,
-    last_name VARCHAR(100) NOT NULL,
-    dob DATE NOT NULL,
+    firstName VARCHAR(100) NOT NULL,
+    lastName VARCHAR(100) NOT NULL,
+    birthDate DATE NOT NULL,
     gender ENUM('M', 'F') NOT NULL,
+    typeDocument ENUM('CNE', 'DNI') NOT NULL,
+    documentNumber VARCHAR(20) NOT NULL,
     allergies TEXT,
-    medical_info TEXT,
+    medicalInfo TEXT,
     -- Documentos requeridos
-    parent_id_front VARCHAR(255),  -- Foto DNI padre/madre (frontal)
-    parent_id_back VARCHAR(255),   -- Foto DNI padre/madre (reverso)
-    birth_certificate VARCHAR(255), -- Certificado de nacimiento
-    student_photo VARCHAR(255),     -- Foto del estudiante
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    FOREIGN KEY (parent_id) REFERENCES users(id) ON DELETE CASCADE,
-    INDEX idx_parent (parent_id)
+    createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+     status ENUM('A', 'I') NOT NULL DEFAULT 'A'
 );
 
 

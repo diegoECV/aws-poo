@@ -10,6 +10,7 @@ public class LoginFrame extends JFrame {
     private JTextField emailField;
     private JPasswordField passwordField;
     private JButton loginButton;
+    private JButton registerButton;
     private JLabel forgotPasswordLabel;
 
     public LoginFrame() {
@@ -18,7 +19,7 @@ public class LoginFrame extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setResizable(false);
-        
+
         initComponents();
     }
 
@@ -43,11 +44,12 @@ public class LoginFrame extends JFrame {
         JLabel emailLabel = new JLabel("Correo Electrónico");
         emailLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
         emailLabel.setFont(new Font("Segoe UI", Font.BOLD, 12));
-        
+
         emailField = new JTextField();
         emailField.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
         emailField.setPreferredSize(new Dimension(300, 40));
-        emailField.putClientProperty("JTextField.placeholderText", "ejemplo@correo.com"); // Requires FlatLaf usually, but harmless if not
+        emailField.putClientProperty("JTextField.placeholderText", "ejemplo@correo.com"); // Requires FlatLaf usually,
+                                                                                          // but harmless if not
 
         // Password Field
         JLabel passwordLabel = new JLabel("Contraseña");
@@ -80,7 +82,7 @@ public class LoginFrame extends JFrame {
         mainPanel.add(Box.createVerticalStrut(10));
         mainPanel.add(subtitleLabel);
         mainPanel.add(Box.createVerticalStrut(30));
-        
+
         JPanel emailPanel = new JPanel(new BorderLayout());
         emailPanel.setBackground(Color.WHITE);
         emailPanel.add(emailLabel, BorderLayout.NORTH);
@@ -88,7 +90,7 @@ public class LoginFrame extends JFrame {
         emailPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 60));
         emailPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
         mainPanel.add(emailPanel);
-        
+
         mainPanel.add(Box.createVerticalStrut(15));
 
         JPanel passPanel = new JPanel(new BorderLayout());
@@ -103,6 +105,16 @@ public class LoginFrame extends JFrame {
         mainPanel.add(forgotPasswordLabel);
         mainPanel.add(Box.createVerticalStrut(20));
         mainPanel.add(loginButton);
+        mainPanel.add(Box.createVerticalStrut(10));
+        // Register Button
+        registerButton = new JButton("Registrarse");
+        registerButton.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        registerButton.setForeground(new Color(13, 110, 253));
+        registerButton.setContentAreaFilled(false);
+        registerButton.setBorderPainted(false);
+        registerButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        registerButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        mainPanel.add(registerButton);
 
         add(mainPanel);
     }
@@ -119,7 +131,15 @@ public class LoginFrame extends JFrame {
         loginButton.addActionListener(listener);
     }
 
+    public void addRegisterListener(ActionListener listener) {
+        registerButton.addActionListener(listener);
+    }
+
     public void showErrorMessage(String message) {
         JOptionPane.showMessageDialog(this, message, "Error de Login", JOptionPane.ERROR_MESSAGE);
+    }
+
+    public void showInfoMessage(String message) {
+        JOptionPane.showMessageDialog(this, message, "Información", JOptionPane.INFORMATION_MESSAGE);
     }
 }
