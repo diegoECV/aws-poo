@@ -11,7 +11,7 @@ public class NewsService {
 
     public List<News> getAll() throws SQLException {
         List<News> list = new ArrayList<>();
-        String sql = "SELECT * FROM news ORDER BY publish_date DESC";
+        String sql = "SELECT * FROM news ORDER BY created_at DESC";
         
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql);
@@ -23,8 +23,8 @@ public class NewsService {
                 n.setTitle(rs.getString("title"));
                 n.setContent(rs.getString("content"));
                 n.setImageUrl(rs.getString("image_url"));
-                n.setPublishDate(rs.getDate("publish_date"));
-                n.setActive(rs.getBoolean("is_active"));
+                n.setImageData(rs.getBytes("image_data"));
+                n.setImageType(rs.getString("image_type"));
                 n.setCreatedAt(rs.getTimestamp("created_at"));
                 list.add(n);
             }
@@ -33,7 +33,7 @@ public class NewsService {
     }
 
     public void create(News news) throws SQLException {
-        String sql = "INSERT INTO news (title, content, image_url, publish_date, is_active) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO news (title, content, image_url, image_data, image_type) VALUES (?, ?, ?, ?, ?)";
         
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -41,15 +41,15 @@ public class NewsService {
             stmt.setString(1, news.getTitle());
             stmt.setString(2, news.getContent());
             stmt.setString(3, news.getImageUrl());
-            stmt.setDate(4, new java.sql.Date(news.getPublishDate().getTime()));
-            stmt.setBoolean(5, news.isActive());
+            stmt.setBytes(4, news.getImageData());
+            stmt.setString(5, news.getImageType());
             
             stmt.executeUpdate();
         }
     }
 
     public void update(News news) throws SQLException {
-        String sql = "UPDATE news SET title=?, content=?, image_url=?, publish_date=?, is_active=? WHERE id=?";
+        String sql = "UPDATE news SET title=?, content=?, image_url=?, image_data=?, image_type=? WHERE id=?";
         
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -57,8 +57,8 @@ public class NewsService {
             stmt.setString(1, news.getTitle());
             stmt.setString(2, news.getContent());
             stmt.setString(3, news.getImageUrl());
-            stmt.setDate(4, new java.sql.Date(news.getPublishDate().getTime()));
-            stmt.setBoolean(5, news.isActive());
+            stmt.setBytes(4, news.getImageData());
+            stmt.setString(5, news.getImageType());
             stmt.setInt(6, news.getId());
             
             stmt.executeUpdate();

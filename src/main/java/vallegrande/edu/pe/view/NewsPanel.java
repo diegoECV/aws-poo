@@ -88,7 +88,7 @@ public class NewsPanel extends JPanel {
         infoPanel.setBackground(Color.WHITE);
         infoPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        JLabel dateLabel = new JLabel("📅 " + news.getPublishDate());
+        JLabel dateLabel = new JLabel("📅 " + news.getCreatedAt());
         dateLabel.setFont(new Font("Segoe UI", Font.PLAIN, 10));
         dateLabel.setForeground(Color.GRAY);
         

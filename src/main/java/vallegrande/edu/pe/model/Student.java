@@ -12,6 +12,12 @@ public class Student {
     private String gender;
     private String allergies;
     private String medicalInfo;
+    private String parentIdFront;
+    private String parentIdBack;
+    private String birthCertificate;
+    private String studentPhoto;
+    private byte[] studentPhotoData;
+    private String studentPhotoType;
     private Timestamp createdAt;
     private Timestamp updatedAt;
 
@@ -41,6 +47,24 @@ public class Student {
 
     public String getMedicalInfo() { return medicalInfo; }
     public void setMedicalInfo(String medicalInfo) { this.medicalInfo = medicalInfo; }
+
+    public String getParentIdFront() { return parentIdFront; }
+    public void setParentIdFront(String parentIdFront) { this.parentIdFront = parentIdFront; }
+
+    public String getParentIdBack() { return parentIdBack; }
+    public void setParentIdBack(String parentIdBack) { this.parentIdBack = parentIdBack; }
+
+    public String getBirthCertificate() { return birthCertificate; }
+    public void setBirthCertificate(String birthCertificate) { this.birthCertificate = birthCertificate; }
+
+    public String getStudentPhoto() { return studentPhoto; }
+    public void setStudentPhoto(String studentPhoto) { this.studentPhoto = studentPhoto; }
+
+    public byte[] getStudentPhotoData() { return studentPhotoData; }
+    public void setStudentPhotoData(byte[] studentPhotoData) { this.studentPhotoData = studentPhotoData; }
+
+    public String getStudentPhotoType() { return studentPhotoType; }
+    public void setStudentPhotoType(String studentPhotoType) { this.studentPhotoType = studentPhotoType; }
 
     public Timestamp getCreatedAt() { return createdAt; }
     public void setCreatedAt(Timestamp createdAt) { this.createdAt = createdAt; }

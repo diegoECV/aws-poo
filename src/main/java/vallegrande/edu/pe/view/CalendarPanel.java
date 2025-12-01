@@ -4,7 +4,6 @@ import vallegrande.edu.pe.controller.CalendarioController;
 import vallegrande.edu.pe.model.Event;
 
 import javax.swing.*;
-import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableCellEditor;
 import javax.swing.table.TableCellRenderer;
@@ -37,20 +36,19 @@ public class CalendarPanel extends JPanel {
         add(headerPanel, BorderLayout.NORTH);
         
         // Table
-        String[] columnNames = {"ID", "Título", "Fecha Inicio", "Fecha Fin", "Ubicación", "Tipo", "Estado", "Acciones"};
+        String[] columnNames = {"ID", "Título", "Fecha Inicio", "Fecha Fin", "Tipo", "Acciones"};
         tableModel = new DefaultTableModel(columnNames, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
-                return column == 7;
+                return column == 5;
             }
         };
         
         table = new JTable(tableModel);
         table.setRowHeight(40);
-        
         // Setup Actions Column
-        table.getColumnModel().getColumn(7).setCellRenderer(new ButtonRenderer());
-        table.getColumnModel().getColumn(7).setCellEditor(new ButtonEditor(new JCheckBox()));
+        table.getColumnModel().getColumn(5).setCellRenderer(new ButtonRenderer());
+        table.getColumnModel().getColumn(5).setCellEditor(new ButtonEditor(new JCheckBox()));
         
         JScrollPane scrollPane = new JScrollPane(table);
         add(scrollPane, BorderLayout.CENTER);
@@ -67,9 +65,7 @@ public class CalendarPanel extends JPanel {
                 e.getTitle(),
                 e.getStartDate(),
                 e.getEndDate(),
-                e.getLocation(),
                 e.getType(),
-                e.getStatus(),
                 "Acciones"
             };
             tableModel.addRow(row);

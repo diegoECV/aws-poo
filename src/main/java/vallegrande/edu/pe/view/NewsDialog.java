@@ -14,7 +14,6 @@ public class NewsDialog extends JDialog {
     private JTextArea contentArea;
     private JTextField imageUrlField;
     private JTextField dateField;
-    private JCheckBox activeCheck;
     
     private News news;
     private NoticiaController controller;
@@ -52,14 +51,10 @@ public class NewsDialog extends JDialog {
         imageUrlField = new JTextField();
         formPanel.add(imageUrlField);
 
-        formPanel.add(new JLabel("Fecha (yyyy-MM-dd):"));
+        formPanel.add(new JLabel("Fecha de creación:"));
         dateField = new JTextField(dateFormat.format(new Date()));
+        dateField.setEditable(false);
         formPanel.add(dateField);
-
-        formPanel.add(new JLabel("Activo:"));
-        activeCheck = new JCheckBox();
-        activeCheck.setSelected(true);
-        formPanel.add(activeCheck);
 
         add(formPanel, BorderLayout.CENTER);
 
@@ -82,8 +77,9 @@ public class NewsDialog extends JDialog {
         titleField.setText(news.getTitle());
         contentArea.setText(news.getContent());
         imageUrlField.setText(news.getImageUrl());
-        dateField.setText(dateFormat.format(news.getPublishDate()));
-        activeCheck.setSelected(news.isActive());
+        if (news.getCreatedAt() != null) {
+            dateField.setText(dateFormat.format(news.getCreatedAt()));
+        }
     }
 
     private void save() {
@@ -93,14 +89,12 @@ public class NewsDialog extends JDialog {
         
         news.setTitle(titleField.getText());
         news.setContent(contentArea.getText());
-        news.setImageUrl(imageUrlField.getText());
-        try {
-            news.setPublishDate(dateFormat.parse(dateField.getText()));
-        } catch (ParseException e) {
-            JOptionPane.showMessageDialog(this, "Formato de fecha inválido (yyyy-MM-dd).");
-            return;
+        String imageUrl = imageUrlField.getText();
+        if (imageUrl != null && imageUrl.length() > 255) {
+            imageUrl = imageUrl.substring(0, 255);
         }
-        news.setActive(activeCheck.isSelected());
+        news.setImageUrl(imageUrl);
+        // La fecha de creación se gestiona automáticamente en la base de datos
 
         try {
             if (news.getId() == 0) {

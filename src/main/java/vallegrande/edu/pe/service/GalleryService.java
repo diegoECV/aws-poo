@@ -11,7 +11,7 @@ public class GalleryService {
 
     public List<GalleryImage> getAll() throws SQLException {
         List<GalleryImage> list = new ArrayList<>();
-        String sql = "SELECT * FROM gallery ORDER BY created_at DESC";
+        String sql = "SELECT * FROM gallery_image ORDER BY created_at DESC";
         
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql);
@@ -31,7 +31,7 @@ public class GalleryService {
     }
 
     public void create(GalleryImage image) throws SQLException {
-        String sql = "INSERT INTO gallery (title, category, image_url) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO gallery_image (title, category, image_url) VALUES (?, ?, ?)";
         
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -45,7 +45,7 @@ public class GalleryService {
     }
 
     public void update(GalleryImage image) throws SQLException {
-        String sql = "UPDATE gallery SET title=?, category=?, image_url=? WHERE id=?";
+        String sql = "UPDATE gallery_image SET title=?, category=?, image_url=? WHERE id=?";
         
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -60,7 +60,7 @@ public class GalleryService {
     }
 
     public void delete(int id) throws SQLException {
-        String sql = "DELETE FROM gallery WHERE id = ?";
+        String sql = "DELETE FROM gallery_image WHERE id = ?";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setInt(1, id);

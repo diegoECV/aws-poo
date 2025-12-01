@@ -40,8 +40,9 @@ public class MatriculaController {
 
     public List<Program> getAllPrograms() {
         try {
-            return programService.getAll();
+            return programService.getAllPrograms();
         } catch (Exception e) {
+            // TODO: Reemplazar por un logger robusto
             e.printStackTrace();
             return List.of();
         }

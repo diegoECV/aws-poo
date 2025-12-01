@@ -54,8 +54,9 @@ public class MenuPanel extends JPanel {
         contentPanel.removeAll();
         try {
             List<Menu> allMenus = controller.getAll();
+            java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("EEEE", new java.util.Locale("es", "ES"));
             Map<String, List<Menu>> menusByDay = allMenus.stream()
-                .collect(Collectors.groupingBy(Menu::getDayOfWeek));
+                .collect(Collectors.groupingBy(m -> sdf.format(m.getDate())));
 
             String[] days = {"Lunes", "Martes", "Miércoles", "Jueves", "Viernes"};
             
@@ -98,7 +99,7 @@ public class MenuPanel extends JPanel {
                 typeLabel.setFont(new Font("Segoe UI", Font.BOLD, 12));
                 typeLabel.setForeground(m.getType().equals("ALMUERZO") ? new Color(255, 100, 50) : new Color(50, 200, 100));
                 
-                JLabel descLabel = new JLabel("<html>" + m.getDescription() + "</html>");
+                JLabel descLabel = new JLabel("<html>" + m.getMealDescription() + "</html>");
                 descLabel.setFont(new Font("Segoe UI", Font.PLAIN, 12));
                 
                 JPanel textPanel = new JPanel(new GridLayout(2, 1));

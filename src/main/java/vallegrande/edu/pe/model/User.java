@@ -12,14 +12,19 @@ public class User {
     private String phone;
     private String address;
     private String profileImage;
+    private byte[] profileImageData;
+    private String profileImageType;
     private boolean isActive;
     private boolean emailVerified;
+    private String verificationToken;
     private Timestamp lastLogin;
+    private String resetToken;
+    private Timestamp resetTokenExpires;
     private Timestamp createdAt;
+    private Timestamp updatedAt;
 
     // Constructors
     public User() {}
-
     public User(int id, String name, String email, String role, boolean isAdmin) {
         this.id = id;
         this.name = name;
@@ -56,17 +61,35 @@ public class User {
     public String getProfileImage() { return profileImage; }
     public void setProfileImage(String profileImage) { this.profileImage = profileImage; }
 
+    public byte[] getProfileImageData() { return profileImageData; }
+    public void setProfileImageData(byte[] profileImageData) { this.profileImageData = profileImageData; }
+
+    public String getProfileImageType() { return profileImageType; }
+    public void setProfileImageType(String profileImageType) { this.profileImageType = profileImageType; }
+
     public boolean isActive() { return isActive; }
     public void setActive(boolean active) { isActive = active; }
 
     public boolean isEmailVerified() { return emailVerified; }
     public void setEmailVerified(boolean emailVerified) { this.emailVerified = emailVerified; }
 
+    public String getVerificationToken() { return verificationToken; }
+    public void setVerificationToken(String verificationToken) { this.verificationToken = verificationToken; }
+
     public Timestamp getLastLogin() { return lastLogin; }
     public void setLastLogin(Timestamp lastLogin) { this.lastLogin = lastLogin; }
 
+    public String getResetToken() { return resetToken; }
+    public void setResetToken(String resetToken) { this.resetToken = resetToken; }
+
+    public Timestamp getResetTokenExpires() { return resetTokenExpires; }
+    public void setResetTokenExpires(Timestamp resetTokenExpires) { this.resetTokenExpires = resetTokenExpires; }
+
     public Timestamp getCreatedAt() { return createdAt; }
     public void setCreatedAt(Timestamp createdAt) { this.createdAt = createdAt; }
+
+    public Timestamp getUpdatedAt() { return updatedAt; }
+    public void setUpdatedAt(Timestamp updatedAt) { this.updatedAt = updatedAt; }
 
     @Override
     public String toString() {

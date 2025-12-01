@@ -75,8 +75,18 @@ public class GalleryDialog extends JDialog {
         }
         
         image.setTitle(titleField.getText());
-        image.setCategory(categoryField.getText());
-        image.setImageUrl(imageUrlField.getText());
+        // Limit category to 50 chars (DB schema)
+        String category = categoryField.getText();
+        if (category != null && category.length() > 50) {
+            category = category.substring(0, 50);
+        }
+        image.setCategory(category);
+        // Limit imageUrl to 255 chars (DB schema)
+        String imageUrl = imageUrlField.getText();
+        if (imageUrl != null && imageUrl.length() > 255) {
+            imageUrl = imageUrl.substring(0, 255);
+        }
+        image.setImageUrl(imageUrl);
 
         try {
             if (image.getId() == 0) {

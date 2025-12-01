@@ -6,11 +6,18 @@ public class Product {
     private int id;
     private String name;
     private String description;
-    private String category;
     private BigDecimal price;
-    private int stock;
     private String imageUrl;
-    private boolean isActive;
+    private byte[] imageData;
+    private String imageType;
+    private String category;
+    private int stock;
+    private String material;
+    private String usageInfo;
+    private String dimensions;
+    private String sizes;
+    private boolean active = true;
+    private java.sql.Timestamp createdAt;
 
     public Product() {}
 
@@ -24,18 +31,39 @@ public class Product {
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
 
-    public String getCategory() { return category; }
-    public void setCategory(String category) { this.category = category; }
-
     public BigDecimal getPrice() { return price; }
     public void setPrice(BigDecimal price) { this.price = price; }
-
-    public int getStock() { return stock; }
-    public void setStock(int stock) { this.stock = stock; }
 
     public String getImageUrl() { return imageUrl; }
     public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
 
-    public boolean isActive() { return isActive; }
-    public void setActive(boolean active) { isActive = active; }
+    public byte[] getImageData() { return imageData; }
+    public void setImageData(byte[] imageData) { this.imageData = imageData; }
+
+    public String getImageType() { return imageType; }
+    public void setImageType(String imageType) { this.imageType = imageType; }
+
+    public String getCategory() { return category; }
+    public void setCategory(String category) { this.category = category; }
+
+    public int getStock() { return stock; }
+    public void setStock(int stock) { this.stock = stock; }
+
+    public String getMaterial() { return material; }
+    public void setMaterial(String material) { this.material = material; }
+
+    public String getUsageInfo() { return usageInfo; }
+    public void setUsageInfo(String usageInfo) { this.usageInfo = usageInfo; }
+
+    public String getDimensions() { return dimensions; }
+    public void setDimensions(String dimensions) { this.dimensions = dimensions; }
+
+    public String getSizes() { return sizes; }
+    public void setSizes(String sizes) { this.sizes = sizes; }
+
+    public boolean isActive() { return active; }
+    public void setActive(boolean active) { this.active = active; }
+
+    public java.sql.Timestamp getCreatedAt() { return createdAt; }
+    public void setCreatedAt(java.sql.Timestamp createdAt) { this.createdAt = createdAt; }
 }

@@ -62,9 +62,7 @@ public class MainDashboardFrame extends JFrame {
         addSidebarButton(sidebar, "📅 Calendario", "CALENDAR");
         addSidebarButton(sidebar, "📊 Reportes", "REPORTS");
         addSidebarButton(sidebar, "📰 Noticias", "NEWS");
-        addSidebarButton(sidebar, "🖼️ Galería", "GALLERY");
-        addSidebarButton(sidebar, "🛍️ Tienda", "SHOP");
-        addSidebarButton(sidebar, "🍽️ Menú", "MENU");
+        // Eliminados: Galería, Tienda, Menú
 
         // Spacer to push logout to bottom
         sidebar.add(Box.createVerticalGlue());
@@ -82,7 +80,7 @@ public class MainDashboardFrame extends JFrame {
             dispose();
             new LoginController(new LoginFrame()).showLoginFrame();
         });
-        sidebar.add(logoutButton);
+                    // Removed GalleryPanel reference
         sidebar.add(Box.createVerticalStrut(20));
 
         return sidebar;
@@ -132,15 +130,7 @@ public class MainDashboardFrame extends JFrame {
             } else if ("NEWS".equals(cardName)) {
                 contentPanel.add(new NewsPanel(), "NEWS");
                 cardLayout.show(contentPanel, "NEWS");
-            } else if ("GALLERY".equals(cardName)) {
-                contentPanel.add(new GalleryPanel(), "GALLERY");
-                cardLayout.show(contentPanel, "GALLERY");
-            } else if ("SHOP".equals(cardName)) {
-                contentPanel.add(new ShopPanel(), "SHOP");
-                cardLayout.show(contentPanel, "SHOP");
-            } else if ("MENU".equals(cardName)) {
-                contentPanel.add(new MenuPanel(), "MENU");
-                cardLayout.show(contentPanel, "MENU");
+            // Eliminados: Galería, Tienda, Menú
             } else {
                 // Temporary placeholder for other views
                 JPanel placeholder = new JPanel();

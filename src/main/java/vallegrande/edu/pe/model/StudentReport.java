@@ -9,8 +9,9 @@ public class StudentReport {
     private String title;
     private String content;
     private String fileUrl;
+    private byte[] fileData;
+    private String fileType;
     private Timestamp createdAt;
-    
     // Helper
     private String studentName;
 
@@ -34,6 +35,12 @@ public class StudentReport {
 
     public String getFileUrl() { return fileUrl; }
     public void setFileUrl(String fileUrl) { this.fileUrl = fileUrl; }
+
+    public byte[] getFileData() { return fileData; }
+    public void setFileData(byte[] fileData) { this.fileData = fileData; }
+
+    public String getFileType() { return fileType; }
+    public void setFileType(String fileType) { this.fileType = fileType; }
 
     public Timestamp getCreatedAt() { return createdAt; }
     public void setCreatedAt(Timestamp createdAt) { this.createdAt = createdAt; }

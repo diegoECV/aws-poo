@@ -72,19 +72,41 @@ public class MenuDialog extends JDialog {
     }
 
     private void loadMenuData() {
-        dayCombo.setSelectedItem(menu.getDayOfWeek());
+        java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("EEEE", new java.util.Locale("es", "ES"));
+        String dayStr = sdf.format(menu.getDate());
+        dayCombo.setSelectedItem(dayStr);
         typeCombo.setSelectedItem(menu.getType());
-        descriptionArea.setText(menu.getDescription());
+        descriptionArea.setText(menu.getMealDescription());
     }
 
     private void save() {
         if (menu == null) {
             menu = new Menu();
         }
-        
-        menu.setDayOfWeek((String) dayCombo.getSelectedItem());
-        menu.setType((String) typeCombo.getSelectedItem());
-        menu.setDescription(descriptionArea.getText());
+        // Convert selected day to java.sql.Date (assume current week)
+        String selectedDay = (String) dayCombo.getSelectedItem();
+        java.util.Calendar cal = java.util.Calendar.getInstance();
+        int dayOfWeek = switch (selectedDay) {
+            case "Lunes" -> java.util.Calendar.MONDAY;
+            case "Martes" -> java.util.Calendar.TUESDAY;
+            case "Miércoles" -> java.util.Calendar.WEDNESDAY;
+            case "Jueves" -> java.util.Calendar.THURSDAY;
+            case "Viernes" -> java.util.Calendar.FRIDAY;
+            default -> java.util.Calendar.MONDAY;
+        };
+        cal.set(java.util.Calendar.DAY_OF_WEEK, dayOfWeek);
+        java.sql.Date sqlDate = new java.sql.Date(cal.getTimeInMillis());
+        menu.setDate(sqlDate);
+        String tipo = (String) typeCombo.getSelectedItem();
+        // Map UI value to ENUM value
+        if ("ALMUERZO".equalsIgnoreCase(tipo)) {
+            menu.setType("lunch");
+        } else if ("REFRIGERIO".equalsIgnoreCase(tipo)) {
+            menu.setType("snack");
+        } else {
+            menu.setType("lunch"); // default
+        }
+        menu.setMealDescription(descriptionArea.getText());
 
         try {
             if (menu.getId() == 0) {

@@ -5,7 +5,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DatabaseConnection {
-    private static final String URL = "jdbc:mysql://wawalu-aws.c506266wsgbx.us-east-1.rds.amazonaws.com/wawalu_db";
+    private static final String URL = "jdbc:mysql://aws.c506266wsgbx.us-east-1.rds.amazonaws.com/wawalu_db";
     private static final String USER = "root";
     private static final String PASSWORD = "diego1416";
 

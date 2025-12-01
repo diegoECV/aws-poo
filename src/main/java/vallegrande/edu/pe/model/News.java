@@ -8,8 +8,8 @@ public class News {
     private String title;
     private String content;
     private String imageUrl;
-    private Date publishDate;
-    private boolean isActive;
+    private byte[] imageData;
+    private String imageType;
     private Timestamp createdAt;
 
     public News() {}
@@ -27,11 +27,12 @@ public class News {
     public String getImageUrl() { return imageUrl; }
     public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
 
-    public Date getPublishDate() { return publishDate; }
-    public void setPublishDate(Date publishDate) { this.publishDate = publishDate; }
 
-    public boolean isActive() { return isActive; }
-    public void setActive(boolean active) { isActive = active; }
+    public byte[] getImageData() { return imageData; }
+    public void setImageData(byte[] imageData) { this.imageData = imageData; }
+
+    public String getImageType() { return imageType; }
+    public void setImageType(String imageType) { this.imageType = imageType; }
 
     public Timestamp getCreatedAt() { return createdAt; }
     public void setCreatedAt(Timestamp createdAt) { this.createdAt = createdAt; }
