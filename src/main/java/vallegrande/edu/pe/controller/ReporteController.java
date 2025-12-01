@@ -27,7 +27,7 @@ public class ReporteController {
 
     public List<Student> getAllStudents() {
         try {
-            return studentService.getAll();
+            return studentService.ObtenerStudent();
         } catch (Exception e) {
             e.printStackTrace();
             return List.of();
