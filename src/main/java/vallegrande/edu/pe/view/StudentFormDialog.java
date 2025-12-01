@@ -12,12 +12,11 @@ import java.sql.Date;
 public class StudentFormDialog extends JDialog {
     private JTextField firstNameField;
     private JTextField lastNameField;
-    private JDateChooser birthDateChooser;
+    private JDateChooser dobChooser;
     private JComboBox<String> genderCombo;
-    private JComboBox<String> typeDocumentCombo;
     private JTextField allergiesField;
-    private JTextField documentNumberField;
     private JTextArea medicalInfoArea;
+    private JTextField parentIdField;
 
     private JButton saveButton;
     private JButton cancelButton;
@@ -48,7 +47,13 @@ public class StudentFormDialog extends JDialog {
 
         int y = 0;
 
-        // removed Parent ID field (not present in simplified schema)
+        gbc.gridx = 0;
+        gbc.gridy = y;
+        form.add(new JLabel("ID Padre/Madre:"), gbc);
+        parentIdField = new JTextField();
+        gbc.gridx = 1;
+        form.add(parentIdField, gbc);
+        y++;
 
         gbc.gridx = 0;
         gbc.gridy = y;
@@ -68,27 +73,11 @@ public class StudentFormDialog extends JDialog {
 
         gbc.gridx = 0;
         gbc.gridy = y;
-        form.add(new JLabel("Tipo Documento:"), gbc);
-        typeDocumentCombo = new JComboBox<>(new String[] { "CNE", "DNI" });
-        gbc.gridx = 1;
-        form.add(typeDocumentCombo, gbc);
-        y++;
-
-        gbc.gridx = 0;
-        gbc.gridy = y;
-        form.add(new JLabel("Nro. Documento:"), gbc);
-        documentNumberField = new JTextField();
-        gbc.gridx = 1;
-        form.add(documentNumberField, gbc);
-        y++;
-
-        gbc.gridx = 0;
-        gbc.gridy = y;
         form.add(new JLabel("Fecha de Nac. (YYYY-MM-DD):"), gbc);
-        birthDateChooser = new JDateChooser();
-        birthDateChooser.setDateFormatString("yyyy-MM-dd");
+        dobChooser = new JDateChooser();
+        dobChooser.setDateFormatString("yyyy-MM-dd");
         gbc.gridx = 1;
-        form.add(birthDateChooser, gbc);
+        form.add(dobChooser, gbc);
         y++;
 
         gbc.gridx = 0;
@@ -138,18 +127,16 @@ public class StudentFormDialog extends JDialog {
     }
 
     private void loadData() {
+        parentIdField.setText(String.valueOf(student.getParentId()));
         firstNameField.setText(student.getFirstName());
         lastNameField.setText(student.getLastName());
-        typeDocumentCombo.setSelectedItem(student.getTypeDocument() != null ? student.getTypeDocument() : "DNI");
-        documentNumberField.setText(student.getDocumentNumber() != null ? student.getDocumentNumber() : "");
-        if (student.getBirthDate() != null) {
-            java.util.Date d = new java.util.Date(student.getBirthDate().getTime());
-            birthDateChooser.setDate(d);
+        if (student.getDob() != null) {
+            java.util.Date d = new java.util.Date(student.getDob().getTime());
+            dobChooser.setDate(d);
         }
         genderCombo.setSelectedItem(student.getGender() != null ? student.getGender() : "M");
         allergiesField.setText(student.getAllergies());
         medicalInfoArea.setText(student.getMedicalInfo());
-        // status is managed automatically (default 'A') — not shown in form
     }
 
     private void onSave() {
@@ -157,9 +144,24 @@ public class StudentFormDialog extends JDialog {
             if (student == null)
                 student = new Student();
             // Validaciones
+            String parentIdStr = parentIdField.getText().trim();
             String fName = firstNameField.getText().trim();
             String lName = lastNameField.getText().trim();
-            java.util.Date bd = birthDateChooser.getDate();
+            java.util.Date bd = dobChooser.getDate();
+            
+            if (parentIdStr.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "El ID del padre/madre es obligatorio.", "Validación",
+                        JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            int parentId;
+            try {
+                parentId = Integer.parseInt(parentIdStr);
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(this, "El ID del padre/madre debe ser un número válido.", "Validación",
+                        JOptionPane.WARNING_MESSAGE);
+                return;
+            }
             if (fName.isEmpty()) {
                 JOptionPane.showMessageDialog(this, "El nombre es obligatorio.", "Validación",
                         JOptionPane.WARNING_MESSAGE);
@@ -175,13 +177,6 @@ public class StudentFormDialog extends JDialog {
                         JOptionPane.WARNING_MESSAGE);
                 return;
             }
-            // document number validation
-            String docNum = documentNumberField.getText().trim();
-            if (docNum.isEmpty()) {
-                JOptionPane.showMessageDialog(this, "El número de documento es obligatorio.", "Validación",
-                        JOptionPane.WARNING_MESSAGE);
-                return;
-            }
             // No permitir fecha en el futuro
             java.util.Date today = new java.util.Date();
             if (bd.after(today)) {
@@ -190,18 +185,13 @@ public class StudentFormDialog extends JDialog {
                 return;
             }
 
+            student.setParentId(parentId);
             student.setFirstName(fName);
             student.setLastName(lName);
-            student.setTypeDocument((String) typeDocumentCombo.getSelectedItem());
-            student.setDocumentNumber(documentNumberField.getText().trim());
-            student.setBirthDate(new Date(bd.getTime()));
+            student.setDob(new Date(bd.getTime()));
             student.setGender((String) genderCombo.getSelectedItem());
             student.setAllergies(allergiesField.getText().trim());
             student.setMedicalInfo(medicalInfoArea.getText().trim());
-            // Convert human-readable selection to DB char ('A'/'I') to avoid Data truncated
-            // errors
-            // status is set automatically to 'A' (activo)
-            student.setStatus("A");
             if (student.getId() == 0) {
                 controller.crearStudent(student);
                 JOptionPane.showMessageDialog(this, "Estudiante creado correctamente.", "Éxito",

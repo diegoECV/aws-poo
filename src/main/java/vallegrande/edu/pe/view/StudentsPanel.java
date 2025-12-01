@@ -31,8 +31,8 @@ public class StudentsPanel extends JPanel {
         add(header, BorderLayout.NORTH);
 
         model = new DefaultTableModel(
-                new String[] { "ID", "Tipo Doc", "Nro Doc", "Nombre", "Apellido", "Nacimiento", "Género",
-                        "Alergias", "Info Médica", "Estado", "Creado", "Actualizado" },
+                new String[] { "ID", "ID Padre", "Nombre", "Apellido", "Fecha Nac.", "Género",
+                        "Alergias", "Info Médica", "Creado", "Actualizado" },
                 0) {
             public boolean isCellEditable(int row, int column) {
                 return false;
@@ -81,22 +81,8 @@ public class StudentsPanel extends JPanel {
                 } else {
                     c.setBackground(new Color(200, 230, 255));
                 }
-                // Status coloring (column index 9 -> Estado)
-                try {
-                    Object statusObj = table.getModel().getValueAt(row, 9);
-                    if (statusObj != null) {
-                        String st = statusObj.toString();
-                        if (st.equalsIgnoreCase("Activo")) {
-                            c.setForeground(new Color(34, 139, 34)); // green
-                        } else if (st.equalsIgnoreCase("Inactivo")) {
-                            c.setForeground(new Color(169, 169, 169)); // dark gray
-                        } else {
-                            c.setForeground(Color.DARK_GRAY);
-                        }
-                    } else {
-                        c.setForeground(Color.DARK_GRAY);
-                    }
-                } catch (Exception ex) {
+                // Default foreground color
+                if (!isSelected) {
                     c.setForeground(Color.DARK_GRAY);
                 }
                 return c;
@@ -120,18 +106,18 @@ public class StudentsPanel extends JPanel {
         try {
             List<Student> list = controller.listarStudent();
             for (Student s : list) {
-                // Map DB status char to human readable
-                String statusDisplay = s.getStatus();
-                if (statusDisplay == null)
-                    statusDisplay = "A";
-                if (statusDisplay.equalsIgnoreCase("A"))
-                    statusDisplay = "Activo";
-                else if (statusDisplay.equalsIgnoreCase("I"))
-                    statusDisplay = "Inactivo";
-                model.addRow(new Object[] { s.getId(), s.getTypeDocument(), s.getDocumentNumber(), s.getFirstName(),
-                        s.getLastName(), s.getBirthDate(),
-                        s.getGender(), s.getAllergies(), s.getMedicalInfo(), statusDisplay, s.getCreatedAt(),
-                        s.getUpdatedAt() });
+                model.addRow(new Object[] { 
+                    s.getId(), 
+                    s.getParentId(), 
+                    s.getFirstName(),
+                    s.getLastName(), 
+                    s.getDob(),
+                    s.getGender(), 
+                    s.getAllergies(), 
+                    s.getMedicalInfo(), 
+                    s.getCreatedAt(),
+                    s.getUpdatedAt() 
+                });
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Error cargando estudiantes: " + e.getMessage(), "Error",
